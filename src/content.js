@@ -11,7 +11,6 @@ export const site = {
   hoursHelp: "Listings differ and timings change, so call before a long trip.",
   phone: "+91 96625 04013",
   mapsQuery: "Zen Cafe Amdavad ni Gufa Navrangpura Ahmedabad",
-  studio: "Zyrac",
 };
 
 export const story =
@@ -35,26 +34,13 @@ export const facts = [
 // Numbers under the story. "to" counts up when it scrolls into view.
 export const stats = [
   { to: 4.1, decimals: 1, label: "Rating on District, from 579 ratings" },
-  { to: 400, prefix: "₹", label: "About, for two people (District)" },
+  { to: 140, prefix: "₹", label: "An espresso, the lowest price on the menu" },
   { text: "3 – 8:30", label: "pm, daily, per travel listings" },
 ];
 
 export const marquee = [
-  "Coffee", "Hot chocolate", "Iced tea", "Watermelon and basil juice", "Nachos",
-  "Hummus", "Pizza", "Carrot cake", "Poetry nights", "Acoustic evenings",
-];
-
-export const menuTabs = ["Drinks", "Bites"];
-
-export const dishes = [
-  { name: "Cappuccino", tab: "Drinks", note: "Hot coffee, the classic order." },
-  { name: "Hot chocolate", tab: "Drinks", note: "Rich and velvety, for a cooler evening." },
-  { name: "Iced tea", tab: "Drinks", note: "Cold and light after a warm day." },
-  { name: "Watermelon and basil juice", tab: "Drinks", note: "A fresh juice that guides single out." },
-  { name: "Nachos", tab: "Bites", note: "Made for sharing at the table." },
-  { name: "Hummus and chips", tab: "Bites", note: "A light bite with your coffee." },
-  { name: "Pizza", tab: "Bites", note: "A simple, filling plate." },
-  { name: "Carrot cake", tab: "Bites", note: "A cake the coffee pairs well with." },
+  "Espresso", "Cold brew tonic", "Belgian hot chocolate", "Zen Tea", "Watermelon and basil juice",
+  "Nachos Del Sol", "Mezze platter", "Thin-crust pizza", "Cinnamon carrot cake", "Poetry nights", "Acoustic evenings",
 ];
 
 // Freely licensed photos from Wikimedia Commons, credited in each caption and in the page footer.

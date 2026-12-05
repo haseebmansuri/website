@@ -29,7 +29,6 @@ function Photo({ file, title, seed, progress }) {
 function Tile({ photo, index }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const { credit } = photo;
   // Fade and rise as the tile scrolls up from the bottom edge (scroll-driven, so it also works
   // in embedded browsers where IntersectionObserver is unreliable).
   const opacity = useTransform(scrollYProgress, [0, 0.16], [0, 1]);
@@ -40,14 +39,6 @@ function Tile({ photo, index }) {
       <figcaption>
         <strong>{photo.title}</strong>
         <span>{photo.text}</span>
-        {credit && (
-          <small>
-            Photo: {credit.by} ·{" "}
-            <a href={credit.page} target="_blank" rel="noreferrer">
-              {credit.license}
-            </a>
-          </small>
-        )}
       </figcaption>
     </motion.figure>
   );

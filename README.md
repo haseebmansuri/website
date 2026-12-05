@@ -10,8 +10,8 @@ npm run build    # files for hosting land in dist/
 ```
 
 ## Edit the content
-Everything written on the site (text, hours, phone, menu, story, table spots, photo credits) is in
-`src/content.js`. Facts came from public listings, Wikipedia and Architect Magazine. Confirm hours,
+Everything written on the site (text, hours, phone, story, table spots, photo credits) is in
+`src/content.js`. The menu (items, prices, vegan and egg marks) is in `src/menuData.js`, copied from the cafe's printed menu. Facts came from public listings, Wikipedia and Architect Magazine. Confirm hours,
 menu, phone and "sitting is free" with the cafe before launch.
 
 ## The page, in story order
@@ -31,7 +31,7 @@ in `public/`, and add it to `walkScenes`. Big camera moves stretch near edges, s
 ## Photos
 All photos are from Wikimedia Commons, credited in the page footer (CC BY-SA or CC0). The cafe photos
 were taken in 2012. To use the cafe's own photos, put them in `public/photos/` and update `photos` in
-`src/content.js`. Keep the credits for any Commons photo that stays.
+`src/content.js`. The menu (items, prices, vegan and egg marks) is in `src/menuData.js`, copied from the cafe's printed menu. Keep the credits for any Commons photo that stays.
 
 ## Sound
 `src/ambient.js` makes a breeze, crickets, a cave drone and a courtyard murmur in the browser (no audio

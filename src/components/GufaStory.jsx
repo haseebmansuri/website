@@ -21,12 +21,6 @@ function Panel({ item, index, progress, count }) {
           loading="lazy"
           style={{ x: drift, scale: 1.2 }}
         />
-        <small className="gpanel__credit">
-          Photo: {item.credit.by} ·{" "}
-          <a href={item.credit.page} target="_blank" rel="noreferrer">
-            {item.credit.license}
-          </a>
-        </small>
       </div>
       <motion.div className="gpanel__text" style={{ y: textY, opacity: textOpacity }}>
         <span className="gpanel__num">{String(index + 1).padStart(2, "0")}</span>
