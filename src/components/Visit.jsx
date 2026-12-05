@@ -53,6 +53,7 @@ export default function Visit() {
         <span>
           {site.name}, {site.area}
         </span>
+        <span>© 2026 All rights reserved. Concept design, not for reuse or copying.</span>
         <p className="foot__credits">
           Photos of the cafe (taken in 2012) and the Gufa, from Wikimedia Commons:{" "}
           {allCredits.map((p, i, all) => (

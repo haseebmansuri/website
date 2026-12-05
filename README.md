@@ -40,3 +40,6 @@ files). It stays off until the visitor presses Sound in the nav.
 ## Hero video (optional)
 Put a short, muted, looping `public/video/hero.mp4` (and `hero.jpg` poster) and `components/Hero.jsx`
 fades it in behind the scene. With no file, nothing changes.
+
+## Copy protection
+See `src/protect.js`. The site only runs on localhost, *.vercel.app and hosts listed in `ALLOWED_HOSTS` (add the client domain there before launch). It is not indexed by search engines. This only deters casual copying.
