@@ -40,16 +40,34 @@ vec2 cover(vec2 uv, vec2 img) {
   return q;
 }
 
+// Depth, lightly blurred. A sharp depth map has hard cliffs where a chair meets the table behind it;
+// when the camera pushes in, those cliffs tear. Softening them keeps the near things in one piece.
+float dep(sampler2D depth, vec2 p, float r) {
+  p = clamp(p, 0.0, 1.0);
+  float d = texture2D(depth, p).r * 2.0;
+  d += texture2D(depth, clamp(p + vec2(r, 0.0), 0.0, 1.0)).r;
+  d += texture2D(depth, clamp(p - vec2(r, 0.0), 0.0, 1.0)).r;
+  d += texture2D(depth, clamp(p + vec2(0.0, r), 0.0, 1.0)).r;
+  d += texture2D(depth, clamp(p - vec2(0.0, r), 0.0, 1.0)).r;
+  return d / 6.0;
+}
+
 vec3 shot(sampler2D photo, sampler2D depth, vec2 img, float k, vec2 foc, float sit) {
   vec2 q = cover(vUv, img);
   vec2 F = mix(foc, uSitFoc, sit);
-  float kk = k + sit * 1.1;
+  // sitting pushes in gently: a big push on near chairs would stretch them
+  float kk = k + sit * 0.5;
+  // as the push grows, flatten the near/far difference so nothing is dragged too far
+  float spread = mix(0.95, 0.6, clamp(kk / 1.2, 0.0, 1.0));
+  // while seated, move almost like one flat plane (a smooth push toward the table) and blur the depth more
+  spread *= 1.0 - 0.72 * sit;
+  float rad = mix(0.0045, 0.014, sit);
   vec2 p = q;
-  float d = texture2D(depth, p).r;
-  for (int i = 0; i < 4; i++) {
-    float z = 1.0 + kk * (0.25 + 0.95 * d);
+  float d = dep(depth, p, rad);
+  for (int i = 0; i < 5; i++) {
+    float z = 1.0 + kk * (0.25 + spread * d);
     p = F + (q - F) / z + uShift * (d - 0.45);
-    d = texture2D(depth, clamp(p, 0.0, 1.0)).r;
+    d = dep(depth, p, rad);
   }
   vec3 c = texture2D(photo, clamp(p, 0.0, 1.0)).rgb;
   // a little haze on far things helps the sense of distance
